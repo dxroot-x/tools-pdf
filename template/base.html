@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{block "title" .}}PDF Tools{{end}}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+</head>
+<body>
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="/" class="logo"><i class="bi bi-file-pdf-fill"></i> PDF Tools</a>
+    </div>
+    <div class="sidebar-search">
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="text" id="tool-search" placeholder="Search tools..." autocomplete="off" aria-label="Search">
+            <kbd class="search-kbd">/</kbd>
+        </div>
+    </div>
+    <div class="sidebar-nav">
+        <div class="nav-category">
+            <button class="nav-category-btn open">
+                <i class="bi bi-file-pdf-fill"></i> PDF
+                <i class="bi bi-chevron-down chevron"></i>
+            </button>
+            <div class="nav-items open">
+                <a href="/merge" class="nav-item"><i class="bi bi-union"></i> Merge PDFs</a>
+                <a href="/split" class="nav-item"><i class="bi bi-scissors"></i> Split PDF</a>
+                <a href="/compress" class="nav-item"><i class="bi bi-file-zip-fill"></i> Compress PDF</a>
+                <a href="/rotate" class="nav-item"><i class="bi bi-arrow-clockwise"></i> Rotate PDF</a>
+                <a href="/protect" class="nav-item"><i class="bi bi-lock-fill"></i> Protect PDF</a>
+                <a href="/unlock" class="nav-item"><i class="bi bi-unlock-fill"></i> Unlock PDF</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<div class="toast-container" id="toast-container"></div>
+<main class="main-content">
+    <header class="top-bar">
+        <button class="menu-btn" onclick="openSidebar()" aria-label="Menu"><i class="bi bi-list"></i></button>
+        <span class="top-title">{{block "top_title" .}}PDF Tools{{end}}</span>
+    </header>
+    <div class="content-area">
+        {{block "content" .}}{{end}}
+    </div>
+</main>
+<script src="/static/js/core.js"></script>
+{{block "scripts" .}}{{end}}
+</body>
+</html>
